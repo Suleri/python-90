@@ -17,6 +17,7 @@ attendees = [
     "Erin.W@example.com",
     "gina.p@example.com",
     "ana.lopez@example.com",
+    "amber.riaz@hotmail.com",
     "amber.riaz@hotmail.com"
 ]
 watch_minutes = [
@@ -39,5 +40,9 @@ def main():
     cleaned_attendees = set(unique_emails(attendees))
     print("Number of unique registrations:", len(cleaned_registrations))
     print("Unique Registrations:", cleaned_registrations)
+    print("Number of unique attendees:", len(cleaned_attendees))
+    print("Unique Attendees:", cleaned_attendees)
+    print("People who attended but did not register:", cleaned_attendees - cleaned_registrations)
+    print("People who registered but did not attend:", cleaned_registrations - cleaned_attendees)
 
 main()
