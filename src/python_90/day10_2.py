@@ -1,3 +1,8 @@
+from pathlib import Path
+
+
+
+
 registrations = [
     "ana.lopez@example.com",
     "Ben.Kim@example.com",
@@ -12,6 +17,8 @@ registrations = [
     "nus.j@gmail.com",
     "   nus.j@gmail.com   "
 ]
+
+
 attendees = [
     "ben.kim@example.com",
     "Erin.W@example.com",
@@ -42,6 +49,10 @@ def range_of_time(watch_minutes):
     return (min(all_minutes), max(all_minutes))
 
 def main():
+    folder_name = Path("output")
+    folder_name.mkdir(exist_ok=True)
+    input_file = folder_name / "input.txt"
+    input_file.write_text("This is a test file.\nIt has multiple lines.\nThis is the third line.\n")
     cleaned_registrations = set(unique_emails(registrations))
     cleaned_attendees = set(unique_emails(attendees))
     watch_range = range_of_time(watch_minutes)
@@ -52,5 +63,10 @@ def main():
     print("People who attended but did not register:", cleaned_attendees - cleaned_registrations)
     print("People who registered but did not attend:", cleaned_registrations - cleaned_attendees)
     print("the range of time watched by each attendee:", watch_range)
+    updated_registrations = unique_emails(registrations)
+    with open(input_file, "a") as f:
+         f.write("Registrations:\n")
+         for email in updated_registrations:
+             f.write(email + "\n")
 
 main()
