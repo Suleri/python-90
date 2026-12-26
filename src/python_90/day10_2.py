@@ -35,14 +35,22 @@ def clean_email(email):
 def unique_emails(emails):
     return list(dict.fromkeys(clean_email(e) for e in emails))
 
+def range_of_time(watch_minutes):
+    all_minutes = []
+    for email, minutes in watch_minutes:
+       all_minutes.append(minutes)
+    return (min(all_minutes), max(all_minutes))
+
 def main():
     cleaned_registrations = set(unique_emails(registrations))
     cleaned_attendees = set(unique_emails(attendees))
+    watch_range = range_of_time(watch_minutes)
     print("Number of unique registrations:", len(cleaned_registrations))
     print("Unique Registrations:", cleaned_registrations)
     print("Number of unique attendees:", len(cleaned_attendees))
     print("Unique Attendees:", cleaned_attendees)
     print("People who attended but did not register:", cleaned_attendees - cleaned_registrations)
     print("People who registered but did not attend:", cleaned_registrations - cleaned_attendees)
+    print("the range of time watched by each attendee:", watch_range)
 
 main()
