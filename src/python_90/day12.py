@@ -25,6 +25,11 @@ with open(credit_card_transactions_path, "w", newline="", encoding="utf-8") as f
 # Read it back to confirm it worked
 with open(credit_card_transactions_path, "r", newline="", encoding="utf-8") as f:
     reader = DictReader(f)
+
     print(reader.fieldnames)
+    x = []
     for row in reader:
-        print(row["merchant"], float(row["amount"]))
+        x.append(float(row["amount"]))
+
+    x.sort()  # Sort the list of amounts in ascending order
+    print(x[-1],x[-2],x[-3])  # Print the three largest amounts
